@@ -1,0 +1,10 @@
+@echo off
+set "DB_HOST=127.0.0.1"
+set "DB_PORT=3306"
+set "DB_NAME=admin_platform"
+set "DB_USER=root"
+set "DB_PASSWORD=your-db-password"
+set "SERVER_PORT=8081"
+set "STORAGE_ROOT=%~dp0backend\storage"
+REM set "CAPTCHA_ENABLED=false"
+REM set "JWT_SECRET=please-change-me-to-a-random-string-of-at-least-32-chars"

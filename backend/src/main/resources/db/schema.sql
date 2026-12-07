@@ -1,0 +1,258 @@
+CREATE TABLE IF NOT EXISTS sys_dept (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    parent_id BIGINT NOT NULL DEFAULT 0,
+    name VARCHAR(64) NOT NULL,
+    leader VARCHAR(32) DEFAULT NULL,
+    phone VARCHAR(32) DEFAULT NULL,
+    order_num INT NOT NULL DEFAULT 0,
+    status TINYINT NOT NULL DEFAULT 1 COMMENT '1正常 0停用',
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '部门';
+
+CREATE TABLE IF NOT EXISTS sys_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(64) NOT NULL UNIQUE,
+    password VARCHAR(128) NOT NULL,
+    nickname VARCHAR(64) NOT NULL,
+    dept_id BIGINT DEFAULT NULL,
+    phone VARCHAR(32) DEFAULT NULL,
+    email VARCHAR(128) DEFAULT NULL,
+    sex TINYINT DEFAULT 0 COMMENT '0男 1女 2未知',
+    status TINYINT NOT NULL DEFAULT 1 COMMENT '1正常 0停用',
+    remark VARCHAR(255) DEFAULT NULL,
+    last_login_time DATETIME DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    update_time DATETIME DEFAULT NULL,
+    KEY idx_user_dept (dept_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '用户';
+
+CREATE TABLE IF NOT EXISTS sys_role (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(64) NOT NULL,
+    code VARCHAR(64) NOT NULL UNIQUE,
+    sort INT NOT NULL DEFAULT 0,
+    data_scope TINYINT NOT NULL DEFAULT 1 COMMENT '1全部 2本部门 3本部门及以下 4仅本人',
+    status TINYINT NOT NULL DEFAULT 1,
+    remark VARCHAR(255) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '角色';
+
+CREATE TABLE IF NOT EXISTS sys_menu (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    parent_id BIGINT NOT NULL DEFAULT 0,
+    name VARCHAR(64) NOT NULL,
+    type CHAR(1) NOT NULL COMMENT 'M目录 C菜单 F按钮',
+    path VARCHAR(128) DEFAULT NULL,
+    component VARCHAR(128) DEFAULT NULL,
+    perms VARCHAR(128) DEFAULT NULL,
+    icon VARCHAR(64) DEFAULT NULL,
+    sort INT NOT NULL DEFAULT 0,
+    visible TINYINT NOT NULL DEFAULT 1,
+    status TINYINT NOT NULL DEFAULT 1,
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '菜单';
+
+CREATE TABLE IF NOT EXISTS sys_user_role (
+    user_id BIGINT NOT NULL,
+    role_id BIGINT NOT NULL,
+    PRIMARY KEY (user_id, role_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '用户角色';
+
+CREATE TABLE IF NOT EXISTS sys_role_menu (
+    role_id BIGINT NOT NULL,
+    menu_id BIGINT NOT NULL,
+    PRIMARY KEY (role_id, menu_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '角色菜单';
+
+CREATE TABLE IF NOT EXISTS sys_dict_type (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(64) NOT NULL,
+    type VARCHAR(64) NOT NULL UNIQUE,
+    status TINYINT NOT NULL DEFAULT 1,
+    remark VARCHAR(255) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '字典类型';
+
+CREATE TABLE IF NOT EXISTS sys_dict_data (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    dict_type VARCHAR(64) NOT NULL,
+    label VARCHAR(64) NOT NULL,
+    value VARCHAR(64) NOT NULL,
+    sort INT NOT NULL DEFAULT 0,
+    tag VARCHAR(32) DEFAULT NULL,
+    status TINYINT NOT NULL DEFAULT 1,
+    create_time DATETIME DEFAULT NULL,
+    KEY idx_dict_type (dict_type)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '字典数据';
+
+CREATE TABLE IF NOT EXISTS sys_config (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(64) NOT NULL,
+    config_key VARCHAR(64) NOT NULL UNIQUE,
+    config_value VARCHAR(512) DEFAULT NULL,
+    remark VARCHAR(255) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    update_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '参数配置';
+
+CREATE TABLE IF NOT EXISTS sys_notice (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(128) NOT NULL,
+    type TINYINT NOT NULL DEFAULT 1 COMMENT '1通知 2公告',
+    content TEXT,
+    status TINYINT NOT NULL DEFAULT 1,
+    create_by VARCHAR(64) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '通知公告';
+
+CREATE TABLE IF NOT EXISTS sys_file (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    original_name VARCHAR(255) NOT NULL,
+    stored_name VARCHAR(255) NOT NULL,
+    path VARCHAR(512) NOT NULL,
+    size BIGINT NOT NULL DEFAULT 0,
+    content_type VARCHAR(128) DEFAULT NULL,
+    create_by VARCHAR(64) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '文件';
+
+CREATE TABLE IF NOT EXISTS sys_oper_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    module VARCHAR(64) DEFAULT NULL,
+    oper_type VARCHAR(32) DEFAULT NULL,
+    method VARCHAR(255) DEFAULT NULL,
+    uri VARCHAR(255) DEFAULT NULL,
+    ip VARCHAR(64) DEFAULT NULL,
+    params VARCHAR(2000) DEFAULT NULL,
+    result VARCHAR(2000) DEFAULT NULL,
+    duration BIGINT DEFAULT NULL,
+    status TINYINT NOT NULL DEFAULT 1,
+    error_msg VARCHAR(1000) DEFAULT NULL,
+    oper_id BIGINT DEFAULT NULL,
+    oper_name VARCHAR(64) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    KEY idx_oper_time (create_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '操作日志';
+
+CREATE TABLE IF NOT EXISTS sys_login_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(64) DEFAULT NULL,
+    ip VARCHAR(64) DEFAULT NULL,
+    browser VARCHAR(64) DEFAULT NULL,
+    os VARCHAR(64) DEFAULT NULL,
+    status TINYINT NOT NULL DEFAULT 1,
+    msg VARCHAR(255) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    KEY idx_login_time (create_time)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '登录日志';
+
+CREATE TABLE IF NOT EXISTS sys_async_task (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    type VARCHAR(16) NOT NULL COMMENT 'IMPORT/EXPORT',
+    biz_type VARCHAR(32) NOT NULL COMMENT 'USER 等',
+    file_name VARCHAR(255) DEFAULT NULL,
+    source_path VARCHAR(512) DEFAULT NULL,
+    result_path VARCHAR(512) DEFAULT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'PENDING',
+    total_rows INT DEFAULT 0,
+    success_rows INT DEFAULT 0,
+    fail_rows INT DEFAULT 0,
+    message VARCHAR(2000) DEFAULT NULL,
+    create_by VARCHAR(64) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    finish_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '异步任务';
+
+CREATE TABLE IF NOT EXISTS wf_definition (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(128) NOT NULL,
+    code VARCHAR(64) NOT NULL UNIQUE,
+    category VARCHAR(64) DEFAULT NULL,
+    form_config LONGTEXT,
+    node_config LONGTEXT,
+    status TINYINT NOT NULL DEFAULT 0 COMMENT '0草稿 1已发布',
+    remark VARCHAR(255) DEFAULT NULL,
+    create_by VARCHAR(64) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    update_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '流程定义';
+
+CREATE TABLE IF NOT EXISTS wf_instance (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    definition_id BIGINT NOT NULL,
+    definition_name VARCHAR(128) DEFAULT NULL,
+    title VARCHAR(255) NOT NULL,
+    form_data LONGTEXT,
+    node_config LONGTEXT,
+    initiator_id BIGINT NOT NULL,
+    initiator_name VARCHAR(64) DEFAULT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'RUNNING',
+    current_node VARCHAR(128) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    end_time DATETIME DEFAULT NULL,
+    KEY idx_instance_initiator (initiator_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '流程实例';
+
+CREATE TABLE IF NOT EXISTS wf_task (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    instance_id BIGINT NOT NULL,
+    node_id VARCHAR(64) NOT NULL,
+    node_name VARCHAR(128) DEFAULT NULL,
+    assignee_id BIGINT NOT NULL,
+    assignee_name VARCHAR(64) DEFAULT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'PENDING' COMMENT 'PENDING/DONE/CANCELLED',
+    create_time DATETIME DEFAULT NULL,
+    complete_time DATETIME DEFAULT NULL,
+    KEY idx_task_assignee (assignee_id, status),
+    KEY idx_task_instance (instance_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '流程任务';
+
+CREATE TABLE IF NOT EXISTS wf_record (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    instance_id BIGINT NOT NULL,
+    node_id VARCHAR(64) DEFAULT NULL,
+    node_name VARCHAR(128) DEFAULT NULL,
+    operator_id BIGINT DEFAULT NULL,
+    operator_name VARCHAR(64) DEFAULT NULL,
+    action VARCHAR(32) NOT NULL,
+    comment VARCHAR(1000) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    KEY idx_record_instance (instance_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '流程记录';
+
+CREATE TABLE IF NOT EXISTS wf_cc (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    instance_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    user_name VARCHAR(64) DEFAULT NULL,
+    read_flag TINYINT NOT NULL DEFAULT 0,
+    create_time DATETIME DEFAULT NULL,
+    KEY idx_cc_user (user_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '流程抄送';
+
+CREATE TABLE IF NOT EXISTS job_definition (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(128) NOT NULL,
+    handler VARCHAR(64) NOT NULL,
+    params LONGTEXT,
+    cron VARCHAR(64) NOT NULL,
+    shard_total INT NOT NULL DEFAULT 1,
+    retry_times INT NOT NULL DEFAULT 0,
+    status TINYINT NOT NULL DEFAULT 0 COMMENT '0暂停 1运行',
+    remark VARCHAR(255) DEFAULT NULL,
+    create_time DATETIME DEFAULT NULL,
+    update_time DATETIME DEFAULT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '调度任务';
+
+CREATE TABLE IF NOT EXISTS job_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    job_id BIGINT NOT NULL,
+    job_name VARCHAR(128) DEFAULT NULL,
+    trigger_type VARCHAR(16) NOT NULL DEFAULT 'CRON',
+    status VARCHAR(16) NOT NULL DEFAULT 'RUNNING',
+    message TEXT,
+    start_time DATETIME DEFAULT NULL,
+    end_time DATETIME DEFAULT NULL,
+    duration BIGINT DEFAULT NULL,
+    KEY idx_joblog_job (job_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '调度日志';
