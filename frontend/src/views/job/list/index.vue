@@ -12,17 +12,17 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="id" label="ID" width="70" />
-      <el-table-column prop="name" label="任务名称" min-width="180" />
-      <el-table-column prop="handler" label="处理器" width="100" />
-      <el-table-column prop="cron" label="Cron" width="150" />
-      <el-table-column label="分片" width="70" align="center">
+      <el-table-column prop="id" label="ID" width="60" />
+      <el-table-column prop="name" label="任务名称" width="160" />
+      <el-table-column prop="handler" label="处理器" width="90" />
+      <el-table-column prop="cron" label="Cron" width="140" />
+      <el-table-column label="分片" width="65" align="center">
         <template #default="{ row }">{{ row.shardTotal }}</template>
       </el-table-column>
-      <el-table-column label="重试" width="70" align="center">
+      <el-table-column label="重试" width="65" align="center">
         <template #default="{ row }">{{ row.retryTimes }}</template>
       </el-table-column>
-      <el-table-column label="状态" width="90" align="center">
+      <el-table-column label="状态" width="80" align="center">
         <template #default="{ row }">
           <el-switch
             :model-value="row.status === 1"
@@ -30,8 +30,8 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="remark" label="说明" min-width="200" show-overflow-tooltip />
-      <el-table-column label="操作" width="220" fixed="right">
+      <el-table-column prop="remark" label="说明" min-width="170" show-overflow-tooltip />
+      <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
           <el-button v-perm="'job:trigger'" link type="success" @click="trigger(row)">执行</el-button>
           <el-button v-perm="'job:edit'" link type="primary" @click="openEdit(row)">编辑</el-button>

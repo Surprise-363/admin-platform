@@ -12,10 +12,10 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="id" label="ID" width="70" />
-      <el-table-column prop="name" label="流程名称" width="160" />
-      <el-table-column prop="code" label="流程编码" width="130" />
-      <el-table-column prop="category" label="分类" width="110" />
+      <el-table-column prop="id" label="ID" width="60" />
+      <el-table-column prop="name" label="流程名称" width="150" />
+      <el-table-column prop="code" label="流程编码" width="120" />
+      <el-table-column prop="category" label="分类" width="90" />
       <el-table-column label="状态" width="100" align="center">
         <template #default="{ row }">
           <el-tag size="small" :type="row.status === 1 ? 'success' : 'info'">
@@ -23,9 +23,9 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="remark" label="说明" min-width="220" show-overflow-tooltip />
-      <el-table-column prop="updateTime" label="更新时间" width="170" />
-      <el-table-column label="操作" width="240" fixed="right">
+      <el-table-column prop="remark" label="说明" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="updateTime" label="更新时间" width="168" />
+      <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
           <el-button v-perm="'wf:definition:edit'" link type="primary" @click="openEdit(row)">编辑</el-button>
           <el-button
@@ -439,11 +439,11 @@ onMounted(async () => {
 }
 
 .node-card {
-  border: 1px solid #e4e7ed;
-  border-radius: 8px;
+  border: 1px solid #e9eef6;
+  border-radius: 10px;
   padding: 12px 14px;
   margin: 8px 0;
-  background: #fafbfc;
+  background: #f8fafc;
 }
 
 .node-head {

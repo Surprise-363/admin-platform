@@ -149,19 +149,21 @@ onMounted(load)
 }
 
 .metric-box {
-  background: #f7f8fa;
-  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #eef1f7;
+  border-radius: 10px;
   padding: 12px;
   text-align: center;
 }
 
 .box-label {
-  color: #909399;
+  color: #8d9ab0;
   font-size: 12px;
   margin-bottom: 6px;
 }
 
 .box-value {
+  color: #1f2a44;
   font-weight: 600;
   font-size: 14px;
 }

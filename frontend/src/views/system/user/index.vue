@@ -25,13 +25,12 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="id" label="ID" width="70" />
-      <el-table-column prop="username" label="用户名" width="120" />
-      <el-table-column prop="nickname" label="昵称" width="110" />
-      <el-table-column prop="deptName" label="部门" width="120" />
-      <el-table-column prop="roleNames" label="角色" min-width="140" />
-      <el-table-column prop="phone" label="手机号" width="130" />
-      <el-table-column prop="email" label="邮箱" min-width="160" />
+      <el-table-column prop="id" label="ID" width="60" />
+      <el-table-column prop="username" label="用户名" width="110" />
+      <el-table-column prop="nickname" label="昵称" width="100" />
+      <el-table-column prop="deptName" label="部门" width="110" />
+      <el-table-column prop="roleNames" label="角色" width="130" />
+      <el-table-column prop="phone" label="手机号" width="120" />
       <el-table-column label="状态" width="80" align="center">
         <template #default="{ row }">
           <el-switch
@@ -41,9 +40,8 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="lastLoginTime" label="最近登录" width="165" />
-      <el-table-column prop="createTime" label="创建时间" width="165" />
-      <el-table-column label="操作" width="230" fixed="right">
+      <el-table-column prop="lastLoginTime" label="最近登录" width="168" />
+      <el-table-column label="操作" width="210" fixed="right">
         <template #default="{ row }">
           <el-button v-perm="'system:user:edit'" link type="primary" @click="openEdit(row)">编辑</el-button>
           <el-button v-perm="'system:user:reset'" link type="warning" @click="openReset(row)">重置密码</el-button>

@@ -181,11 +181,12 @@ function taskStatusType(status: string) {
 
 .record-comment {
   margin-top: 6px;
-  color: #606266;
+  color: #5b6b85;
   font-size: 13px;
-  background: #f7f8fa;
-  border-radius: 4px;
-  padding: 6px 10px;
+  background: #f7f9fc;
+  border: 1px solid #eef1f7;
+  border-radius: 8px;
+  padding: 7px 10px;
 }
 
 .cc-tags {

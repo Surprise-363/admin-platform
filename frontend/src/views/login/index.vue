@@ -1,15 +1,16 @@
 <template>
-  <div class="login-page">
-    <div class="login-card">
-      <div class="brand">
-        <el-icon :size="34" color="#409eff"><Platform /></el-icon>
-        <div>
-          <h1>通用后台管理系统</h1>
-          <p>权限 · 工作流 · 任务调度 · 数据批处理</p>
-        </div>
-      </div>
+  <div class="auth-page">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
 
-      <el-form ref="formRef" :model="form" :rules="rules" size="large" @keyup.enter="submit">
+    <div class="auth-card">
+      <div class="auth-mark">
+        <el-icon :size="22"><Platform /></el-icon>
+      </div>
+      <h1 class="auth-title">通用后台管理系统</h1>
+      <p class="auth-sub">ADMIN PLATFORM · 简洁高效的管理工作台</p>
+
+      <el-form ref="formRef" :model="form" :rules="rules" size="large" class="auth-form" @keyup.enter="submit">
         <el-form-item prop="username">
           <el-input v-model="form.username" placeholder="用户名" :prefix-icon="User" clearable />
         </el-form-item>
@@ -26,12 +27,19 @@
         <el-button type="primary" class="submit-btn" :loading="loading" @click="submit">登 录</el-button>
       </el-form>
 
-      <div class="hint">
-        <span>演示账号：admin / admin123</span>
-        <span>审批人：zhangsan（经理）、lisi（人事）</span>
-        <span>发起人：wangwu / admin123</span>
+      <div class="auth-hint">
+        <div class="hint-line">
+          <span class="hint-key">管理员</span>
+          <span class="hint-text">admin / admin123</span>
+        </div>
+        <div class="hint-line">
+          <span class="hint-key">审批人</span>
+          <span class="hint-text">zhangsan（经理）· lisi（人事）· wangwu（发起）</span>
+        </div>
       </div>
     </div>
+
+    <div class="auth-footer">Spring Boot 3 · Vue 3 · 工作流引擎 · 任务调度</div>
   </div>
 </template>
 
@@ -81,38 +89,102 @@ onMounted(loadCaptcha)
 </script>
 
 <style scoped>
-.login-page {
-  height: 100vh;
+.auth-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(760px 520px at 88% -10%, rgba(124, 108, 248, 0.14), transparent 62%),
+    radial-gradient(700px 520px at -6% 100%, rgba(79, 110, 247, 0.12), transparent 60%),
+    #f4f6fb;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.blob-a {
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  right: -100px;
+  background: rgba(167, 185, 255, 0.35);
+}
+
+.blob-b {
+  width: 380px;
+  height: 380px;
+  bottom: -170px;
+  left: -90px;
+  background: rgba(196, 181, 253, 0.3);
+}
+
+.auth-card {
+  position: relative;
+  width: 424px;
+  max-width: 92vw;
+  padding: 38px 38px 30px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #edf1f8;
+  box-shadow: 0 24px 60px rgba(31, 42, 68, 0.12), 0 2px 6px rgba(31, 42, 68, 0.04);
+  animation: rise 0.45s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-mark {
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  border-radius: 13px;
+  color: #ffffff;
+  background: var(--app-gradient);
+  box-shadow: 0 8px 18px rgba(79, 110, 247, 0.28);
 }
 
-.login-card {
-  width: 430px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 38px 40px 26px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+.auth-title {
+  margin: 20px 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--app-text);
+  letter-spacing: 0.5px;
 }
 
-.brand {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin-bottom: 28px;
-}
-
-.brand h1 {
-  font-size: 21px;
-  margin: 0 0 6px;
-}
-
-.brand p {
+.auth-sub {
   margin: 0;
-  color: #909399;
-  font-size: 12.5px;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: #9aa6b8;
+}
+
+.auth-form {
+  margin-top: 26px;
+}
+
+.auth-form :deep(.el-input__wrapper) {
+  height: 44px;
+  border-radius: 10px;
 }
 
 .captcha-row {
@@ -123,11 +195,13 @@ onMounted(loadCaptcha)
 
 .captcha-img {
   width: 128px;
-  height: 40px;
-  border-radius: 6px;
-  cursor: pointer;
-  border: 1px solid #dcdfe6;
+  height: 44px;
   flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid #e5eaf3;
+  cursor: pointer;
+  object-fit: cover;
+  background: #eef2f8;
 }
 
 .captcha-img.placeholder {
@@ -135,23 +209,53 @@ onMounted(loadCaptcha)
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  color: #909399;
+  color: #9aa6b8;
+  background: #f7f9fc;
 }
 
 .submit-btn {
   width: 100%;
-  margin-top: 4px;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
   letter-spacing: 6px;
 }
 
-.hint {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px dashed #ebeef5;
+.auth-hint {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f3f9;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  color: #909399;
+  gap: 8px;
+}
+
+.hint-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hint-key {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  color: #6d7f9c;
+  background: #f3f6fb;
+}
+
+.hint-text {
   font-size: 12px;
+  color: #9aa6b8;
+}
+
+.auth-footer {
+  position: absolute;
+  bottom: 22px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b3bdcc;
 }
 </style>
