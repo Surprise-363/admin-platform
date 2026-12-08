@@ -144,3 +144,13 @@ node scripts\api-smoke.mjs
 - 条件表达式不支持函数调用与嵌套字段，仅满足常用审批跳转场景。
 - 流程实例无版本号字段，修改定义不影响历史实例（节点已快照），但无法按版本回溯定义内容。
 - 前端为单页应用，生产部署需 nginx 配置 history 路由回退（`try_files $uri /index.html`）。
+
+## 七、开发与文档
+
+AI 代理与开发者请先读 `AGENTS.md`（入口、命令、约定、生产注意），再按索引阅读：
+
+- `docs/AI_NATIVE.md` — AI-native 开发闭环、工具链、人工介入点与边界
+- `docs/spec/P0.md` — 本期范围、场景、验收标准与非功能要求
+- `docs/adr/` — 自研工作流、单机调度/批处理、RBAC 与数据权限（背景/决策/后果）
+- `docs/tasks/P0.md` — 任务表与待补验证清单
+- `docs/verification.md` — 最近一次构建、API 冒烟、浏览器验证的命令与结果
